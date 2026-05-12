@@ -1,0 +1,95 @@
+{# templates/envios/dashboard.html #}
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Encomiendas{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="h3"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h2>
+    </div>
+</div>
+
+<!-- Tarjetas de estadísticas -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm mb-3" style="border-left: 4px solid #0d6efd">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title text-muted mb-1">Activas</h6>
+                    <h2 class="mb-0">{{ total_activas }}</h2>
+                </div>
+                <i class="fas fa-shipping-fast fa-2x text-muted opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm mb-3" style="border-left: 4px solid #0d6efd">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title text-muted mb-1">En tránsito</h6>
+                    <h2 class="mb-0">{{ en_transito }}</h2>
+                </div>
+                <i class="fas fa-truck fa-2x text-muted opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm mb-3" style="border-left: 4px solid #dc3545">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title text-muted mb-1">Con retraso</h6>
+                    <h2 class="mb-0">{{ con_retraso }}</h2>
+                </div>
+                <i class="fas fa-exclamation-triangle fa-2x text-muted opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm mb-3" style="border-left: 4px solid #198754">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title text-muted mb-1">Entregadas hoy</h6>
+                    <h2 class="mb-0">{{ entregadas_hoy }}</h2>
+                </div>
+                <i class="fas fa-check-circle fa-2x text-muted opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Últimas encomiendas -->
+<div class="card shadow">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Últimas encomiendas registradas</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Código</th><th>Remitente</th>
+                    <th>Destino</th><th>Estado</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enc in ultimas %}
+                <tr>
+                    <td><code>{{ enc.codigo }}</code></td>
+                    <td>{{ enc.remitente.nombre_completo }}</td>
+                    <td>{{ enc.ruta.destino }}</td>
+                    <td>
+                        <span class="badge-estado badge-{{ enc.estado }}">
+                            {{ enc.get_estado_display }}
+                        </span>
+                    </td>
+                    <td><a href="{% url 'encomienda_detalle' enc.pk %}" class="btn btn-sm btn-outline-primary">Ver</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center py-3">No hay encomiendas</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

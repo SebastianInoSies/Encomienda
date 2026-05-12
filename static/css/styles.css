@@ -1,0 +1,108 @@
+/* static/css/styles.css */
+
+/* ── Variables globales del sistema ──────────────────────────── */
+:root {
+    /* Colores de estados de encomienda */
+    --estado-pendiente: #6c757d; /* gris */
+    --estado-transito: #0d6efd; /* azul */
+    --estado-destino: #fd7e14; /* naranja */
+    --estado-entregado: #198754; /* verde */
+    --estado-devuelto: #dc3545; /* rojo */
+    /* Colores generales del sistema */
+    --color-primary: #0d6efd;
+    --color-bg: #f8f9fa;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,.07);
+}
+
+/* ── Cuerpo general ─────────────────────────────────────────── */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* — Navbar — */
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    transition: opacity .15s;
+}
+
+.navbar .nav-link:hover { opacity: .85; }
+
+.navbar .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid rgb(255,255,255, .6);
+}
+
+/* — Cards generales — */
+.card {
+    border: none;
+    border-radius: .5rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0,0,0,.1);
+}
+
+.card-header {
+    font-weight: 600;
+    background-color: #fff;
+    border-bottom: 1px solid rgb(0,0,0,.06);
+}
+
+/* — Badges de estado de encomienda — */
+.badge-estado {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .3px;
+    white-space: nowrap;
+}
+
+.badge-PE {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+.badge-TR {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.badge-DE {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.badge-EN {
+    background-color: #d1e7dd;
+    color: #0a3622;
+}
+
+.badge-DV {
+    background-color: #f8d7da;
+    color: #58151c;
+}
+
+/* — Tablas — */
+.table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
